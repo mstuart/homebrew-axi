@@ -11,7 +11,7 @@ name: Security Audit
 on:
   schedule:
     # Mondays 06:17 UTC, after Dependabot's weekly run so same-day fixes land first.
-    - cron: '17 6 * * 1'
+    - cron: "17 6 * * 1"
   workflow_dispatch:
 
 permissions:

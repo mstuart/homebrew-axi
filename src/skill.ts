@@ -1,7 +1,7 @@
 import { DESCRIPTION } from "./cli.js";
 import { TOP_LEVEL_HELP } from "./help.js";
 
-const COMMANDS_BLOCK_PATTERN = /^(Commands:\n(?: {2}.*\n)+)/m;
+const COMMANDS_BLOCK_PATTERN = /^(?<commands>Commands:\n(?: {2}.*\n)+)/mu;
 
 // Trigger string agents match against to auto-load the skill.
 // Kept terse and outcome-focused so it fires on "needs Homebrew" intents.

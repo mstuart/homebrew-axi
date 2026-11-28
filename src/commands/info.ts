@@ -1,11 +1,6 @@
 import { AxiError } from "axi-sdk-js";
-import {
-  type CaskJson,
-  type FormulaJson,
-  fetchCask,
-  fetchFormula,
-  installsForPeriod,
-} from "../api.js";
+import type { CaskJson, FormulaJson } from "../api.js";
+import { fetchCask, fetchFormula, installsForPeriod } from "../api.js";
 import { assertKnownFlags, parseFlags } from "../args.js";
 import { collapseWhitespace } from "../format.js";
 
