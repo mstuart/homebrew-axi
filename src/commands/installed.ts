@@ -10,7 +10,7 @@ import { brewExec } from "../brew.js";
 const USAGE = "homebrew-axi installed [--limit N]";
 const DEFAULT_LIMIT = 50;
 const MAX_LIMIT = 500;
-const WHITESPACE_PATTERN = /\s+/;
+const WHITESPACE_PATTERN = /\s+/u;
 
 export interface InstalledRow {
   name: string;

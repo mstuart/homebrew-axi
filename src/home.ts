@@ -1,6 +1,7 @@
 import { AxiError } from "axi-sdk-js";
 import { brewExec } from "./brew.js";
-import { fetchOutdated, type OutdatedRow } from "./outdated.js";
+import type { OutdatedRow } from "./outdated.js";
+import { fetchOutdated } from "./outdated.js";
 
 const HELP = [
   "Run `homebrew-axi info <name>` for formula or cask details",

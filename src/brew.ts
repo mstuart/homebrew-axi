@@ -9,8 +9,8 @@ export interface ExecResult {
 
 const MAX_BUFFER_BYTES = 10 * 1024 * 1024; // 10 MB
 const NO_MATCHES_PATTERN =
-  /No formulae or casks found|No available formula|No formulae found/i;
-const NOT_INSTALLED_PATTERN = /No such keg|is not installed/i;
+  /No formulae or casks found|No available formula|No formulae found/iu;
+const NOT_INSTALLED_PATTERN = /No such keg|is not installed/iu;
 
 // Read-only subcommands this tool is allowed to invoke. This is a defense-in-depth
 // guarantee, not just call-site discipline: `brew()` refuses anything outside this

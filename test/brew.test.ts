@@ -2,7 +2,7 @@ import { EventEmitter } from "node:events";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const execFileMock = vi.fn();
-const REFUSES_TO_RUN_PATTERN = /refuses to run/;
+const REFUSES_TO_RUN_PATTERN = /refuses to run/u;
 
 vi.mock("node:child_process", () => ({
   execFile: (...args: unknown[]) => execFileMock(...args),

@@ -1,13 +1,35 @@
 <h1 align="center">homebrew-axi</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/homebrew-axi"><img alt="npm" src="https://img.shields.io/npm/v/homebrew-axi?style=flat-square" /></a>
-  <a href="https://github.com/mstuart/homebrew-axi/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/mstuart/homebrew-axi/ci.yml?style=flat-square&label=ci" /></a>
-  <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-blue?style=flat-square" />
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" /></a>
+  <a href="https://www.npmjs.com/package/homebrew-axi"
+    ><img
+      alt="npm"
+      src="https://img.shields.io/npm/v/homebrew-axi?style=flat-square"
+    ></a
+  >
+  <a href="https://github.com/mstuart/homebrew-axi/actions/workflows/ci.yml"
+    ><img
+      alt="CI"
+      src="https://img.shields.io/github/actions/workflow/status/mstuart/homebrew-axi/ci.yml?style=flat-square&label=ci"
+    ></a
+  >
+  <img
+    alt="Platform"
+    src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-blue?style=flat-square"
+  >
+  <a href="LICENSE"
+    ><img
+      alt="License: MIT"
+      src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"
+    ></a
+  >
 </p>
 
-<p align="center">Inspect Homebrew formulae, casks, and installed packages with token-efficient output — an <a href="https://github.com/kunchenguid/axi">AXI</a> (Agent eXperience Interface).</p>
+<p align="center">
+  Inspect Homebrew formulae, casks, and installed packages with token-efficient
+  output — an <a href="https://github.com/kunchenguid/axi">AXI</a> (Agent
+  eXperience Interface).
+</p>
 
 ---
 
@@ -173,18 +195,18 @@ You only need one of these — they complement each other when both are installe
 
 ## How it maps to the 10 AXI principles
 
-| # | Principle | In homebrew-axi |
-| --- | --- | --- |
-| 1 | Token-efficient output | TOON on stdout via `axi-sdk-js` |
-| 2 | Minimal default schemas | `search`/`outdated`/`installed` return name + version-shaped rows; `info --fields` opts into extra raw fields |
-| 3 | Content truncation | `info` description preview with `descChars` + `--full`; caveats gated behind `--full` |
-| 4 | Pre-computed aggregates | total counts, `depCount`, `installs30d`/`90d`/`365d` |
-| 5 | Definitive empty states | `0 outdated`, `0 dependencies for <name>`, `0 packages found for "<query>"` |
-| 6 | Structured errors & exit codes | TOON errors; `0`/`1`/`2` exit codes; no prompts |
-| 7 | Ambient context | `setup hooks` + installable skill |
-| 8 | Content first | no-args shows outdated packages, or a help list if `brew` is missing |
-| 9 | Contextual disclosure | next-step `help` lines on lists and errors |
-| 10 | Consistent help | `homebrew-axi <command> --help`, fast `--version` |
+| #   | Principle                      | In homebrew-axi                                                                                               |
+| --- | ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| 1   | Token-efficient output         | TOON on stdout via `axi-sdk-js`                                                                               |
+| 2   | Minimal default schemas        | `search`/`outdated`/`installed` return name + version-shaped rows; `info --fields` opts into extra raw fields |
+| 3   | Content truncation             | `info` description preview with `descChars` + `--full`; caveats gated behind `--full`                         |
+| 4   | Pre-computed aggregates        | total counts, `depCount`, `installs30d`/`90d`/`365d`                                                          |
+| 5   | Definitive empty states        | `0 outdated`, `0 dependencies for <name>`, `0 packages found for "<query>"`                                   |
+| 6   | Structured errors & exit codes | TOON errors; `0`/`1`/`2` exit codes; no prompts                                                               |
+| 7   | Ambient context                | `setup hooks` + installable skill                                                                             |
+| 8   | Content first                  | no-args shows outdated packages, or a help list if `brew` is missing                                          |
+| 9   | Contextual disclosure          | next-step `help` lines on lists and errors                                                                    |
+| 10  | Consistent help                | `homebrew-axi <command> --help`, fast `--version`                                                             |
 
 ## Development
 
