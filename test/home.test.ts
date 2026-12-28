@@ -108,4 +108,46 @@ describe("home", () => {
     expect(Array.isArray(out.help)).toBe(true);
     expect((out.help as string[]).length).toBeGreaterThan(0);
   });
+
+  it("counts casks once when brew list includes them by default", async () => {
+    const { homeCommand } = await import("../src/home.js");
+    execFileMock.mockImplementation(
+      (
+        _cmd: string,
+        args: string[],
+        _opts: unknown,
+        callback: (error: Error | null, stdout: string, stderr: string) => void
+      ) => {
+        let stdout: string;
+        if (args[0] === "outdated") {
+          stdout = JSON.stringify({
+            casks: [
+              {
+                current_version: "1.7.0",
+                installed_versions: ["1.6.0"],
+                name: "jq",
+              },
+            ],
+            formulae: [
+              {
+                current_version: "1.25.0",
+                installed_versions: ["1.24.0"],
+                name: "wget",
+              },
+            ],
+          });
+        } else if (args.includes("--cask")) {
+          stdout = "jq 1.6.0\n";
+        } else if (args.includes("--formula")) {
+          stdout = "wget 1.24.0\ngit 2.52.0\n";
+        } else {
+          stdout = "wget 1.24.0\ngit 2.52.0\njq 1.6.0\n";
+        }
+        callback(null, stdout, "");
+        return new EventEmitter();
+      }
+    );
+    const out = await homeCommand();
+    expect(out.count).toBe("2 of 3 installed are outdated");
+  });
 });

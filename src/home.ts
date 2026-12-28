@@ -24,7 +24,7 @@ export async function homeCommand(): Promise<Record<string, unknown>> {
   try {
     [outdated, formulaeList, caskList] = await Promise.all([
       fetchOutdated(),
-      brewExec(["list", "--versions"]),
+      brewExec(["list", "--formula", "--versions"]),
       brewExec(["list", "--cask", "--versions"]),
     ]);
   } catch (error) {
