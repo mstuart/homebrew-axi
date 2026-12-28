@@ -44,10 +44,16 @@ function parseFields(value: string | boolean | undefined): string[] {
   if (typeof value !== "string") {
     return [];
   }
-  return value
+  const fields = value
     .split(",")
     .map((field) => field.trim())
     .filter((field) => field.length > 0);
+  if (fields.length === 0) {
+    throw new AxiError("--fields requires a field list", "VALIDATION_ERROR", [
+      USAGE,
+    ]);
+  }
+  return fields;
 }
 
 function withDescription(
