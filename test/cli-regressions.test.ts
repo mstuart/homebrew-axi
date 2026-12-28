@@ -35,6 +35,17 @@ it("rejects --fields without a field list before fetching", async () => {
   expect(fetchFormula).not.toHaveBeenCalled();
 });
 
+it("rejects an empty --fields= value before fetching", async () => {
+  await Promise.all(
+    ["--fields=", "--fields=,"].map((value) =>
+      expect(infoCommand(["wget", value])).rejects.toMatchObject({
+        code: "VALIDATION_ERROR",
+      })
+    )
+  );
+  expect(fetchFormula).not.toHaveBeenCalled();
+});
+
 it("keeps casks out of the formula inventory and shared count", async () => {
   vi.mocked(brewExec).mockImplementation((args) => {
     if (args.includes("--cask")) {
