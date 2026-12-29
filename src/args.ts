@@ -1,5 +1,7 @@
 import { AxiError } from "axi-sdk-js";
 
+const DECIMAL_INTEGER_PATTERN = /^\+?\d+$/u;
+
 export interface ParsedArgs {
   flags: Record<string, string | boolean>;
   positionals: string[];
@@ -73,10 +75,11 @@ export function parseLimit(
   fallback: number,
   max: number
 ): number {
-  if (typeof value !== "string") {
+  const token = typeof value === "string" ? value.trim() : "";
+  if (!DECIMAL_INTEGER_PATTERN.test(token)) {
     return fallback;
   }
-  const parsed = Number.parseInt(value, 10);
+  const parsed = Number(token);
   if (!Number.isFinite(parsed) || parsed < 1) {
     return fallback;
   }

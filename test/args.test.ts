@@ -46,12 +46,19 @@ describe("parseLimit", () => {
     expect(parseLimit("abc", 20, 100)).toBe(20);
   });
 
+  it("falls back when a limit is only partly numeric", () => {
+    for (const value of ["2.5", "15items", "5e1", "0x20"]) {
+      expect(parseLimit(value, 20, 100)).toBe(20);
+    }
+  });
+
   it("clamps to the max", () => {
     expect(parseLimit("500", 20, 100)).toBe(100);
   });
 
   it("parses a valid value", () => {
     expect(parseLimit("30", 20, 100)).toBe(30);
+    expect(parseLimit(" +0030 ", 20, 100)).toBe(30);
   });
 });
 
